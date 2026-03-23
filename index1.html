@@ -1,0 +1,361 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>SIDDHI — Technical Aesthete</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "outline-variant": "#4d4637",
+          "on-primary-container": "#503d00",
+          "surface-dim": "#141312",
+          "surface-container-lowest": "#0e0e0d",
+          "on-primary": "#3d2e00",
+          "surface-container-low": "#1c1c1a",
+          "on-surface": "#e5e2df",
+          "inverse-surface": "#e5e2df",
+          "on-surface-variant": "#d0c5b2",
+          "primary": "#e6c364",
+          "surface-container": "#20201e",
+          "inverse-primary": "#755b00",
+          "background": "#141312",
+          "secondary": "#d8c598",
+          "on-secondary-container": "#c9b78b",
+          "primary-container": "#c9a84c",
+          "surface-container-high": "#2a2a28",
+          "surface": "#141312",
+        },
+        fontFamily: {
+          "headline": ["Noto Serif", "serif"],
+          "body": ["Space Grotesk", "sans-serif"],
+          "label": ["Space Grotesk", "sans-serif"]
+        },
+        borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px"},
+      },
+    },
+  }
+</script>
+<style>
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+  body {
+    background-color: #080807;
+    color: #e5e2df;
+    overflow-x: hidden;
+  }
+  .moon-glow {
+    filter: blur(80px);
+    background: radial-gradient(circle, #fffcea 0%, #e6c364 40%, transparent 70%);
+  }
+  #hero { z-index: 40; }
+  #main-content { position: relative; z-index: 10; }
+  .hero-text { position: relative; z-index: 50; }
+</style>
+</head>
+<body class="font-body">
+
+<!-- Nav -->
+<nav class="fixed top-0 left-0 w-full z-[100] flex justify-between items-center px-12 py-6 bg-[#141312]/80 backdrop-blur-xl">
+  <div class="text-2xl font-headline text-[#e6c364] tracking-tighter italic">SIDDHI</div>
+  <div class="hidden md:flex gap-12">
+    <a class="text-[#e6c364] border-b border-[#e6c364]/30 pb-1 font-label text-[10px] uppercase tracking-[0.2em] transition-all duration-500" href="#work">Work</a>
+    <a class="text-white/60 hover:text-white font-label text-[10px] uppercase tracking-[0.2em] transition-all duration-500" href="#tech">Tech</a>
+    <a class="text-white/60 hover:text-white font-label text-[10px] uppercase tracking-[0.2em] transition-all duration-500" href="#about">About</a>
+    <a class="text-white/60 hover:text-white font-label text-[10px] uppercase tracking-[0.2em] transition-all duration-500" href="#contact">Contact</a>
+  </div>
+  <button class="text-[#e6c364] transition-all duration-500 active:scale-95">
+    <span class="material-symbols-outlined">menu</span>
+  </button>
+</nav>
+
+<!-- Hero -->
+<section class="relative h-screen w-full flex items-center justify-center overflow-hidden" id="hero">
+  <div class="hero-text text-center px-6">
+    <h1 class="font-headline italic text-6xl md:text-9xl text-on-surface tracking-tighter leading-tight">Siddhi, shipping ideas..</h1>
+    <p class="font-label text-xs md:text-sm uppercase tracking-[0.5em] text-on-surface-variant mt-8 opacity-60">
+      Architecting Intelligence SYSTEMS<br>ROLL NO: 23051629
+    </p>
+  </div>
+  <div class="absolute z-10 w-64 h-64 bg-[#fffcea] rounded-full shadow-[0_0_150px_rgba(230,195,100,0.4)] moon-glow" id="moon" style="bottom:-20%;left:50%;transform:translateX(-50%);"></div>
+</section>
+
+<!-- Main Content -->
+<main class="relative bg-[#fffcea] text-surface overflow-hidden" id="main-content">
+
+  <!-- About -->
+  <section class="min-h-screen flex flex-col justify-center px-8 md:px-24 py-32 bg-[#fffcea]" id="about">
+    <div class="max-w-6xl w-full mx-auto">
+      <span class="font-label text-[10px] uppercase tracking-[0.3em] text-primary-container mb-12 block">Philosophy</span>
+      <h2 class="font-headline italic text-5xl md:text-8xl text-surface leading-[1.1] mb-16 max-w-4xl">
+        Technical Aesthete &<br> AI/ML Developer
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-24 items-end">
+        <p class="font-body text-xl md:text-2xl text-surface/80 leading-relaxed max-w-xl">
+          A researcher and engineer crafting precision-led digital experiences. Currently pushing the boundaries of Computer Vision and Generative AI at
+          <span class="text-primary-container font-medium underline underline-offset-8 decoration-1">KIIT University</span> (Class of 2027).
+        </p>
+        <div class="flex flex-col gap-4">
+          <div class="flex justify-between items-baseline border-b border-surface/10 pb-4">
+            <span class="font-label text-[10px] uppercase tracking-widest text-surface/40">Academic Merit</span>
+            <span class="font-headline italic text-3xl">CGPA 9.01</span>
+          </div>
+          <div class="flex justify-between items-baseline border-b border-surface/10 pb-4">
+            <span class="font-label text-[10px] uppercase tracking-widest text-surface/40">Specialization</span>
+            <span class="font-headline italic text-2xl">Neural Architectures</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="bg-surface text-on-surface py-32 md:py-64 px-8 md:px-24" id="work">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row justify-between items-end mb-32 gap-8">
+        <h3 class="font-headline italic text-6xl md:text-9xl tracking-tighter">Selected <br> Works</h3>
+        <div class="max-w-sm">
+          <p class="font-label text-xs uppercase tracking-[0.2em] text-on-surface-variant leading-loose">
+            Explorations in Microservices, Distributed Systems, and Edge Computing.
+          </p>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 gap-40">
+
+        <!-- Project 01 -->
+        <div class="group relative flex flex-col md:flex-row gap-12 md:gap-24">
+          <div class="w-full md:w-2/3 aspect-[16/10] overflow-hidden bg-surface-container-low relative">
+            <img alt="Civic Sathi Interface" class="project-img w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" src="./Screenshot 2026-03-23 012613.png">
+            <div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+          </div>
+          <div class="w-full md:w-1/3 flex flex-col justify-center">
+            <span class="font-label text-[10px] text-primary tracking-[0.3em] mb-4">01 / NODE · FLASK · FIREBASE</span>
+            <h4 class="font-headline text-4xl italic mb-6">Civic Sathi</h4>
+            <p class="text-on-surface-variant leading-relaxed mb-8">
+              A high-performance civic engagement platform processing 11K+ edge requests via hybrid Node/Flask architecture. Built for scale and rapid response.
+            </p>
+            <div class="flex gap-6">
+              <a class="font-label text-[10px] uppercase tracking-widest border-b border-primary text-primary pb-1 hover:tracking-[0.2em] transition-all" href="https://civic-sathi-delta.vercel.app/">Live App</a>
+              <a class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant pb-1 hover:text-on-surface transition-all" href="https://civic-sathi.vercel.app/issue/ZIXWZGfOCkGc0KJxd1pF">Dashboard</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 02 -->
+        <div class="group relative flex flex-col md:flex-row-reverse gap-12 md:gap-24">
+          <div class="w-full md:w-2/3 aspect-[16/10] overflow-hidden bg-surface-container-low relative">
+            <img alt="H2-Smart Control Dashboard" class="project-img w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYksmv-7SCjqhnooWQb5M6WKPKywrOra81xxMyO5IvRD0PM-ev7GtZBwq425cksRLk5dMkZVhuh65v-oNL_s4EmHYcCUaykTCjavQ8NPV4tMTepJKOMYCPuEQzjswVlmDlzJSdcJFE6oyQ6n0Ft8nM-v0rsf8xNIHbQn5t-qfXA3hIQBzUh1g4446k0zzzlNFfCF_AzXkzc6CEZbPGJL5GVoJ-_O_cAD-M3AABgXm0B8hg-rDXqOIw7jmDqURpcmB6wvhcT81SvEw">
+            <div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+          </div>
+          <div class="w-full md:w-1/3 flex flex-col justify-center">
+            <span class="font-label text-[10px] text-primary tracking-[0.3em] mb-4">02 / MICROSERVICES</span>
+            <h4 class="font-headline text-4xl italic mb-6">H2-Smart-Control</h4>
+            <p class="text-on-surface-variant leading-relaxed mb-8">
+              Distributed microservices system engineered for Smart India Hackathon (SIH) 2025 National Stage. Real-time control and monitoring ecosystem.
+            </p>
+            <a class="font-label text-[10px] uppercase tracking-widest border-b border-primary text-primary pb-1 self-start hover:tracking-[0.2em] transition-all" href="https://github.com/READSAM/H2-Smart-Control">Source Code</a>
+          </div>
+        </div>
+
+        <!-- Project 03 -->
+        <div class="group relative flex flex-col md:flex-row gap-12 md:gap-24">
+          <div class="w-full md:w-2/3 aspect-[16/10] overflow-hidden bg-surface-container-low relative">
+            <img alt="SunFlux AI Visuals" class="project-img w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" src="./Screenshot 2026-03-17 015813.png">
+            <div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+          </div>
+          <div class="w-full md:w-1/3 flex flex-col justify-center">
+            <span class="font-label text-[10px] text-primary tracking-[0.3em] mb-4">03 / PYTORCH · OPENCV · AWS</span>
+            <h4 class="font-headline text-4xl italic mb-6">SunFlux AI</h4>
+            <p class="text-on-surface-variant leading-relaxed mb-8">
+              CNN-based computer vision model achieving 99% accuracy. Leverages AWS Nova & Groq for ultra-low latency inference in energy optimization.
+            </p>
+            <a class="font-label text-[10px] uppercase tracking-widest border-b border-primary text-primary pb-1 self-start hover:tracking-[0.2em] transition-all" href="https://github.com/Siddhi272004-bit/SunFlux-AI">Research Repo</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech Stack -->
+  <section class="bg-surface-container-low py-32 px-8 md:px-24" id="tech">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-16">
+      <div class="md:col-span-1">
+        <h3 class="font-headline italic text-4xl">Technical <br> Arsenal</h3>
+      </div>
+      <div class="md:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-y-16 gap-x-12">
+        <div>
+          <h5 class="font-label text-[10px] uppercase tracking-[0.2em] text-primary mb-6">Intelligence</h5>
+          <ul class="font-body text-sm space-y-3 text-on-surface-variant">
+            <li>PyTorch / TensorFlow</li>
+            <li>OpenCV / Scikit-Learn</li>
+            <li>Hugging Face / LLMs</li>
+            <li>CNN / RNN Architectures</li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="font-label text-[10px] uppercase tracking-[0.2em] text-primary mb-6">Cloud & Edge</h5>
+          <ul class="font-body text-sm space-y-3 text-on-surface-variant">
+            <li>AWS (SageMaker, Rekognition, Nova)</li>
+            <li>GCP Vertex AI</li>
+            <li>Firebase / Supabase</li>
+            <li>Vercel / AWS Lambda</li>
+          </ul>
+        </div>
+        <div>
+          <h5 class="font-label text-[10px] uppercase tracking-[0.2em] text-primary mb-6">Full Stack</h5>
+          <ul class="font-body text-sm space-y-3 text-on-surface-variant">
+            <li>Node.js / Express</li>
+            <li>React / Next.js</li>
+            <li>PostgreSQL / MongoDB</li>
+            <li>Redis / RabbitMQ</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience & Achievements -->
+  <section class="bg-surface py-32 md:py-64 px-8 md:px-24 relative overflow-hidden">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[20vw] font-headline italic opacity-[0.02] whitespace-nowrap pointer-events-none">EXPERIENCE</div>
+    <div class="max-w-7xl mx-auto relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-24">
+        <div>
+          <h4 class="font-label text-[10px] uppercase tracking-[0.5em] text-on-surface-variant mb-16">Internships</h4>
+          <div class="space-y-20">
+            <div class="group">
+              <span class="font-label text-[10px] text-primary uppercase">2025 · APR — JUN</span>
+              <h5 class="font-headline italic text-3xl mt-4 mb-2 group-hover:text-primary transition-colors">Google Cloud GenAI Intern</h5>
+              <p class="text-on-surface-variant text-sm font-light">Specializing in Large Language Model optimization and deployment via Vertex AI pipelines.</p>
+            </div>
+            <div class="group">
+              <span class="font-label text-[10px] text-primary uppercase">2025 · JAN — MAR</span>
+              <h5 class="font-headline italic text-3xl mt-4 mb-2 group-hover:text-primary transition-colors">AWS AI/ML Intern</h5>
+              <p class="text-on-surface-variant text-sm font-light">Developed scalable serverless machine learning solutions utilizing Rekognition and SageMaker.</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h4 class="font-label text-[10px] uppercase tracking-[0.5em] text-on-surface-variant mb-16">Distinctions</h4>
+          <div class="space-y-12">
+            <div class="flex items-start gap-6 border-b border-outline-variant/30 pb-8">
+              <span class="font-headline text-3xl italic text-primary">01</span>
+              <div>
+                <h6 class="font-body font-bold text-sm">SIH 2025 National Stage</h6>
+                <p class="text-xs text-on-surface-variant mt-1">Finalist at Smart India Hackathon - India's largest innovation challenge.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-6 border-b border-outline-variant/30 pb-8">
+              <span class="font-headline text-3xl italic text-primary">02</span>
+              <div>
+                <h6 class="font-body font-bold text-sm">ICDCIT 2026 Finalist</h6>
+                <p class="text-xs text-on-surface-variant mt-1">Recognized for excellence in Distributed Computing and Intelligent Technology.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-6 border-b border-outline-variant/30 pb-8">
+              <span class="font-headline text-3xl italic text-primary">03</span>
+              <div>
+                <h6 class="font-body font-bold text-sm">LeetCode & Graph Camp</h6>
+                <p class="text-xs text-on-surface-variant mt-1">170+ Problems solved. Codeforces Graph Camp Hall of Fame recipient.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="bg-surface-container-lowest py-48 px-8 md:px-24" id="contact">
+    <div class="max-w-7xl mx-auto text-center">
+      <h2 class="font-headline italic text-5xl md:text-8xl tracking-tighter mb-12">Let's build <br> the future.</h2>
+      <a class="font-body text-xl md:text-3xl text-primary underline underline-offset-8 decoration-1 hover:text-on-surface transition-colors" href="mailto:s51741248@gmail.com">s51741248@gmail.com</a>
+      <div class="flex justify-center gap-12 mt-24">
+        <a class="group flex flex-col items-center gap-2" href="https://github.com/Siddhi272004-bit">
+          <span class="material-symbols-outlined text-4xl group-hover:text-primary transition-colors">terminal</span>
+          <span class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">GitHub</span>
+        </a>
+        <a class="group flex flex-col items-center gap-2" href="#">
+          <span class="material-symbols-outlined text-4xl group-hover:text-primary transition-colors">account_circle</span>
+          <span class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">LinkedIn</span>
+        </a>
+      </div>
+      <div class="mt-32 pt-16 border-t border-outline-variant/10 text-on-surface-variant max-w-lg mx-auto">
+        <p class="font-label text-[10px] leading-loose uppercase tracking-[0.2em]">
+          Currently open to internships & collaborations · Expected graduation 2027.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="w-full flex flex-col md:flex-row justify-between items-center gap-8 px-24 py-20 bg-[#0e0e0d] border-t border-[#4d4637]/10">
+    <div class="text-lg font-headline text-[#e6c364] italic">SIDDHI</div>
+    <div class="font-label text-[10px] uppercase tracking-[0.2em] text-white/40">
+      © 2025 SIDDHI — ENGINEERED WITH PRECISION
+    </div>
+    <div class="flex gap-8">
+      <a class="font-label text-[10px] uppercase tracking-[0.2em] text-white/40 hover:text-[#e6c364] hover:tracking-[0.3em] transition-all duration-700" href="https://github.com/Siddhi272004-bit">GitHub</a>
+      <a class="font-label text-[10px] uppercase tracking-[0.2em] text-white/40 hover:text-[#e6c364] hover:tracking-[0.3em] transition-all duration-700" href="#">LinkedIn</a>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Hero Moon Transition
+  const heroTl = gsap.timeline({
+    scrollTrigger: {
+      trigger: "#hero",
+      start: "top top",
+      end: "+=150%",
+      pin: true,
+      scrub: 1,
+    }
+  });
+
+  // Scale moon up to fill screen
+  heroTl.to("#moon", {
+    scale: 25,
+    bottom: "50%",
+    duration: 1,
+    ease: "power2.inOut"
+  });
+
+  // Fade hero text out as moon rises
+  heroTl.to(".hero-text", {
+    opacity: 0,
+    duration: 0.3,
+    ease: "none"
+  }, "<0.3");
+
+  // Subtle parallax for project images only
+  gsap.utils.toArray('.project-img').forEach(img => {
+    gsap.fromTo(img,
+      { yPercent: 5 },
+      {
+        yPercent: -5,
+        ease: "none",
+        scrollTrigger: {
+          trigger: img.closest('.group'),
+          start: "top bottom",
+          end: "bottom top",
+          scrub: true
+        }
+      }
+    );
+  });
+</script>
+
+</body></html>

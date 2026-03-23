@@ -1,0 +1,393 @@
+<!DOCTYPE html><html class="dark" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>SIDDHI — Technical Aesthete</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- GSAP for the requested Moon Transition -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-container": "#9ba8eb",
+              "on-tertiary-container": "#2e3b77",
+              "on-primary-fixed-variant": "#584400",
+              "outline-variant": "#4d4637",
+              "on-error": "#690005",
+              "inverse-on-surface": "#31302f",
+              "on-secondary": "#3b2f0e",
+              "on-primary-container": "#503d00",
+              "surface-dim": "#141312",
+              "surface-container-lowest": "#0e0e0d",
+              "tertiary-fixed": "#dde1ff",
+              "on-primary": "#3d2e00",
+              "on-primary-fixed": "#241a00",
+              "primary-fixed-dim": "#e6c364",
+              "primary-fixed": "#ffe08f",
+              "surface-bright": "#3a3937",
+              "surface-container-low": "#1c1c1a",
+              "surface-variant": "#353533",
+              "on-surface": "#e5e2df",
+              "inverse-surface": "#e5e2df",
+              "on-surface-variant": "#d0c5b2",
+              "primary": "#e6c364",
+              "surface-tint": "#e6c364",
+              "surface-container": "#20201e",
+              "inverse-primary": "#755b00",
+              "on-tertiary-fixed": "#041451",
+              "tertiary": "#b9c4ff",
+              "secondary-fixed": "#f5e1b2",
+              "tertiary-fixed-dim": "#b9c3ff",
+              "on-tertiary-fixed-variant": "#35437e",
+              "on-background": "#e5e2df",
+              "outline": "#99907e",
+              "surface-container-highest": "#353533",
+              "error-container": "#93000a",
+              "secondary-container": "#554825",
+              "on-error-container": "#ffdad6",
+              "on-secondary-fixed": "#241a00",
+              "on-secondary-fixed-variant": "#524523",
+              "on-tertiary": "#1e2b66",
+              "background": "#141312",
+              "secondary": "#d8c598",
+              "on-secondary-container": "#c9b78b",
+              "secondary-fixed-dim": "#d8c598",
+              "primary-container": "#c9a84c",
+              "surface-container-high": "#2a2a28",
+              "surface": "#141312",
+              "error": "#ffb4ab"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif", "serif"],
+              "body": ["Space Grotesk", "sans-serif"],
+              "label": ["Space Grotesk", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      body {
+        background-color: #080807;
+        color: #e5e2df;
+        overflow-x: hidden;
+      }
+      .perspective-text {
+        perspective: 1000px;
+      }
+      .moon-glow {
+        filter: blur(80px);
+        background: radial-gradient(circle, #fffcea 0%, #e6c364 40%, transparent 70%);
+      }
+      .content-reveal {
+        opacity: 0;
+      }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}[type='text'],input:where(:not([type])),[type='email'],[type='url'],[type='password'],[type='number'],[type='date'],[type='datetime-local'],[type='month'],[type='search'],[type='tel'],[type='time'],[type='week'],[multiple],textarea,select{-webkit-appearance:none;appearance:none;background-color:#fff;border-color:#6b7280;border-width:1px;border-radius:0px;padding-top:0.5rem;padding-right:0.75rem;padding-bottom:0.5rem;padding-left:0.75rem;font-size:1rem;line-height:1.5rem;--tw-shadow:0 0 #0000;}[type='text']:focus, input:where(:not([type])):focus, [type='email']:focus, [type='url']:focus, [type='password']:focus, [type='number']:focus, [type='date']:focus, [type='datetime-local']:focus, [type='month']:focus, [type='search']:focus, [type='tel']:focus, [type='time']:focus, [type='week']:focus, [multiple]:focus, textarea:focus, select:focus{outline:2px solid transparent;outline-offset:2px;--tw-ring-inset:var(--tw-empty,/*!*/ /*!*/);--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:#2563eb;--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);border-color:#2563eb}input::placeholder,textarea::placeholder{color:#6b7280;opacity:1}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-date-and-time-value{min-height:1.5em;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit,::-webkit-datetime-edit-year-field,::-webkit-datetime-edit-month-field,::-webkit-datetime-edit-day-field,::-webkit-datetime-edit-hour-field,::-webkit-datetime-edit-minute-field,::-webkit-datetime-edit-second-field,::-webkit-datetime-edit-millisecond-field,::-webkit-datetime-edit-meridiem-field{padding-top:0;padding-bottom:0}select{background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");background-position:right 0.5rem center;background-repeat:no-repeat;background-size:1.5em 1.5em;padding-right:2.5rem;print-color-adjust:exact}[multiple],[size]:where(select:not([size="1"])){background-image:initial;background-position:initial;background-repeat:unset;background-size:initial;padding-right:0.75rem;print-color-adjust:unset}[type='checkbox'],[type='radio']{-webkit-appearance:none;appearance:none;padding:0;print-color-adjust:exact;display:inline-block;vertical-align:middle;background-origin:border-box;-webkit-user-select:none;user-select:none;flex-shrink:0;height:1rem;width:1rem;color:#2563eb;background-color:#fff;border-color:#6b7280;border-width:1px;--tw-shadow:0 0 #0000}[type='checkbox']{border-radius:0px}[type='radio']{border-radius:100%}[type='checkbox']:focus,[type='radio']:focus{outline:2px solid transparent;outline-offset:2px;--tw-ring-inset:var(--tw-empty,/*!*/ /*!*/);--tw-ring-offset-width:2px;--tw-ring-offset-color:#fff;--tw-ring-color:#2563eb;--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}[type='checkbox']:checked,[type='radio']:checked{border-color:transparent;background-color:currentColor;background-size:100% 100%;background-position:center;background-repeat:no-repeat}[type='checkbox']:checked{background-image:url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");}@media (forced-colors: active) {[type='checkbox']:checked{-webkit-appearance:auto;appearance:auto}}[type='radio']:checked{background-image:url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3ccircle cx='8' cy='8' r='3'/%3e%3c/svg%3e");}@media (forced-colors: active) {[type='radio']:checked{-webkit-appearance:auto;appearance:auto}}[type='checkbox']:checked:hover,[type='checkbox']:checked:focus,[type='radio']:checked:hover,[type='radio']:checked:focus{border-color:transparent;background-color:currentColor}[type='checkbox']:indeterminate{background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 16 16'%3e%3cpath stroke='white' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M4 8h8'/%3e%3c/svg%3e");border-color:transparent;background-color:currentColor;background-size:100% 100%;background-position:center;background-repeat:no-repeat;}@media (forced-colors: active) {[type='checkbox']:indeterminate{-webkit-appearance:auto;appearance:auto}}[type='checkbox']:indeterminate:hover,[type='checkbox']:indeterminate:focus{border-color:transparent;background-color:currentColor}[type='file']{background:unset;border-color:inherit;border-width:0;border-radius:0;padding:0;font-size:unset;line-height:inherit}[type='file']:focus{outline:1px solid ButtonText;outline:1px auto -webkit-focus-ring-color}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.bottom-\[-10\%\]{bottom:-10%}.left-0{left:0px}.left-1\/2{left:50%}.top-0{top:0px}.top-1\/2{top:50%}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-\[100\]{z-index:100}.mx-auto{margin-left:auto;margin-right:auto}.mb-12{margin-bottom:3rem}.mb-16{margin-bottom:4rem}.mb-2{margin-bottom:0.5rem}.mb-32{margin-bottom:8rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mt-1{margin-top:0.25rem}.mt-24{margin-top:6rem}.mt-32{margin-top:8rem}.mt-4{margin-top:1rem}.mt-8{margin-top:2rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.aspect-\[16\/10\]{aspect-ratio:16/10}.h-64{height:16rem}.h-full{height:100%}.h-screen{height:100vh}.min-h-screen{min-height:100vh}.w-64{width:16rem}.w-full{width:100%}.max-w-4xl{max-width:56rem}.max-w-6xl{max-width:72rem}.max-w-7xl{max-width:80rem}.max-w-lg{max-width:32rem}.max-w-sm{max-width:24rem}.max-w-xl{max-width:36rem}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-12{gap:3rem}.gap-16{gap:4rem}.gap-2{gap:0.5rem}.gap-24{gap:6rem}.gap-4{gap:1rem}.gap-40{gap:10rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.gap-x-12{column-gap:3rem}.gap-y-16{row-gap:4rem}.space-y-12 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(3rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(3rem * var(--tw-space-y-reverse))}.space-y-20 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.self-start{align-self:flex-start}.overflow-hidden{overflow:hidden}.whitespace-nowrap{white-space:nowrap}.rounded-full{border-radius:9999px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-\[\#4d4637\]\/10{border-color:rgb(77 70 55 / 0.1)}.border-\[\#e6c364\]\/30{border-color:rgb(230 195 100 / 0.3)}.border-outline-variant\/10{border-color:rgb(77 70 55 / 0.1)}.border-outline-variant\/30{border-color:rgb(77 70 55 / 0.3)}.border-primary{--tw-border-opacity:1;border-color:rgb(230 195 100 / var(--tw-border-opacity, 1))}.border-surface\/10{border-color:rgb(20 19 18 / 0.1)}.bg-\[\#0e0e0d\]{--tw-bg-opacity:1;background-color:rgb(14 14 13 / var(--tw-bg-opacity, 1))}.bg-\[\#141312\]\/80{background-color:rgb(20 19 18 / 0.8)}.bg-\[\#fffcea\]{--tw-bg-opacity:1;background-color:rgb(255 252 234 / var(--tw-bg-opacity, 1))}.bg-primary\/10{background-color:rgb(230 195 100 / 0.1)}.bg-surface{--tw-bg-opacity:1;background-color:rgb(20 19 18 / var(--tw-bg-opacity, 1))}.bg-surface-container-low{--tw-bg-opacity:1;background-color:rgb(28 28 26 / var(--tw-bg-opacity, 1))}.bg-surface-container-lowest{--tw-bg-opacity:1;background-color:rgb(14 14 13 / var(--tw-bg-opacity, 1))}.object-cover{object-fit:cover}.px-12{padding-left:3rem;padding-right:3rem}.px-24{padding-left:6rem;padding-right:6rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-20{padding-top:5rem;padding-bottom:5rem}.py-32{padding-top:8rem;padding-bottom:8rem}.py-48{padding-top:12rem;padding-bottom:12rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-1{padding-bottom:0.25rem}.pb-4{padding-bottom:1rem}.pb-8{padding-bottom:2rem}.pt-16{padding-top:4rem}.text-center{text-align:center}.font-body{font-family:Space Grotesk, sans-serif}.font-headline{font-family:Noto Serif, serif}.font-label{font-family:Space Grotesk, sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-6xl{font-size:3.75rem;line-height:1}.text-\[10px\]{font-size:10px}.text-\[20vw\]{font-size:20vw}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-light{font-weight:300}.font-medium{font-weight:500}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-\[1\.1\]{line-height:1.1}.leading-loose{line-height:2}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-\[0\.2em\]{letter-spacing:0.2em}.tracking-\[0\.3em\]{letter-spacing:0.3em}.tracking-\[0\.5em\]{letter-spacing:0.5em}.tracking-tighter{letter-spacing:-0.05em}.tracking-widest{letter-spacing:0.1em}.text-\[\#e6c364\]{--tw-text-opacity:1;color:rgb(230 195 100 / var(--tw-text-opacity, 1))}.text-on-surface{--tw-text-opacity:1;color:rgb(229 226 223 / var(--tw-text-opacity, 1))}.text-on-surface-variant{--tw-text-opacity:1;color:rgb(208 197 178 / var(--tw-text-opacity, 1))}.text-primary{--tw-text-opacity:1;color:rgb(230 195 100 / var(--tw-text-opacity, 1))}.text-primary-container{--tw-text-opacity:1;color:rgb(201 168 76 / var(--tw-text-opacity, 1))}.text-surface{--tw-text-opacity:1;color:rgb(20 19 18 / var(--tw-text-opacity, 1))}.text-surface\/40{color:rgb(20 19 18 / 0.4)}.text-surface\/80{color:rgb(20 19 18 / 0.8)}.text-white\/40{color:rgb(255 255 255 / 0.4)}.text-white\/60{color:rgb(255 255 255 / 0.6)}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.decoration-1{text-decoration-thickness:1px}.underline-offset-8{text-underline-offset:8px}.opacity-0{opacity:0}.opacity-60{opacity:0.6}.opacity-\[0\.02\]{opacity:0.02}.shadow-\[0_0_150px_rgba\(230\2c 195\2c 100\2c 0\.4\)\]{--tw-shadow:0 0 150px rgba(230,195,100,0.4);--tw-shadow-colored:0 0 150px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.grayscale{--tw-grayscale:grayscale(100%);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-xl{--tw-backdrop-blur:blur(24px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-500{transition-duration:500ms}.duration-700{transition-duration:700ms}.selection\:bg-primary *::selection{--tw-bg-opacity:1;background-color:rgb(230 195 100 / var(--tw-bg-opacity, 1))}.selection\:text-on-primary *::selection{--tw-text-opacity:1;color:rgb(61 46 0 / var(--tw-text-opacity, 1))}.selection\:bg-primary::selection{--tw-bg-opacity:1;background-color:rgb(230 195 100 / var(--tw-bg-opacity, 1))}.selection\:text-on-primary::selection{--tw-text-opacity:1;color:rgb(61 46 0 / var(--tw-text-opacity, 1))}.hover\:tracking-\[0\.2em\]:hover{letter-spacing:0.2em}.hover\:tracking-\[0\.3em\]:hover{letter-spacing:0.3em}.hover\:text-\[\#e6c364\]:hover{--tw-text-opacity:1;color:rgb(230 195 100 / var(--tw-text-opacity, 1))}.hover\:text-on-surface:hover{--tw-text-opacity:1;color:rgb(229 226 223 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:grayscale-0:hover{--tw-grayscale:grayscale(0);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-100{--tw-scale-x:1;--tw-scale-y:1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:text-primary{--tw-text-opacity:1;color:rgb(230 195 100 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:opacity-100{opacity:1}@media (min-width: 640px){.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}}@media (min-width: 768px){.md\:bottom-\[-20\%\]{bottom:-20%}.md\:col-span-1{grid-column:span 1 / span 1}.md\:col-span-3{grid-column:span 3 / span 3}.md\:flex{display:flex}.md\:w-1\/3{width:33.333333%}.md\:w-2\/3{width:66.666667%}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:flex-row-reverse{flex-direction:row-reverse}.md\:gap-24{gap:6rem}.md\:px-24{padding-left:6rem;padding-right:6rem}.md\:py-64{padding-top:16rem;padding-bottom:16rem}.md\:text-2xl{font-size:1.5rem;line-height:2rem}.md\:text-3xl{font-size:1.875rem;line-height:2.25rem}.md\:text-8xl{font-size:6rem;line-height:1}.md\:text-9xl{font-size:8rem;line-height:1}.md\:text-sm{font-size:0.875rem;line-height:1.25rem}}@media (min-width: 1024px){.lg\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}</style></head>
+<body class="font-body selection:bg-primary selection:text-on-primary" data-mode="connect">
+<!-- Top Navigation Shell -->
+<nav class="fixed top-0 left-0 w-full z-[100] flex justify-between items-center px-12 py-6 bg-[#141312]/80 backdrop-blur-xl">
+<div class="text-2xl font-headline text-[#e6c364] tracking-tighter italic">SIDDHI</div>
+<div class="hidden md:flex gap-12">
+<a class="text-[#e6c364] border-b border-[#e6c364]/30 pb-1 font-label text-[10px] uppercase tracking-[0.2em] transition-all duration-500" href="#work">Work</a>
+<a class="text-white/60 hover:text-white transition-colors font-label text-[10px] uppercase tracking-[0.2em] transition-all duration-500" href="#tech">Tech</a>
+<a class="text-white/60 hover:text-white transition-colors font-label text-[10px] uppercase tracking-[0.2em] transition-all duration-500" href="#about">About</a>
+<a class="text-white/60 hover:text-white transition-colors font-label text-[10px] uppercase tracking-[0.2em] transition-all duration-500" href="#contact">Contact</a>
+</div>
+<button class="text-[#e6c364] transition-all duration-500 active:scale-95">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</nav>
+<!-- Hero Section with Moon Pinning -->
+<div class="pin-spacer" style="order: 0; place-self: auto; grid-area: auto; z-index: auto; float: none; flex-shrink: 1; display: flex; margin: 0px; inset: 0px; position: relative; flex-basis: auto; overflow: visible; box-sizing: border-box; width: 1280px; height: 2560px; padding: 0px 0px 1536px;"><section class="relative h-screen w-full flex items-center justify-center overflow-hidden" id="hero" style="translate: none; rotate: none; scale: none; left: 0px; top: 0.001px; margin: 0px; max-width: 1280px; width: 1280px; max-height: 1024px; height: 1024px; padding: 0px; box-sizing: border-box; position: fixed; transform: translate(0px, 0px);">
+<div class="z-20 text-center px-6">
+<h1 class="font-headline italic text-6xl md:text-9xl text-on-surface tracking-tighter leading-tight">Siddhi, shipping ideas..</h1>
+<p class="font-label text-xs md:text-sm uppercase tracking-[0.5em] text-on-surface-variant mt-8 opacity-60">
+                Architecting Intelligence SYSTEMS<br>ROLL NO: 23051629</p>
+</div>
+<!-- The Moon Element -->
+<div class="absolute z-10 w-64 h-64 bg-[#fffcea] rounded-full shadow-[0_0_150px_rgba(230,195,100,0.4)] moon-glow bottom-[-10%] md:bottom-[-20%]" id="moon" style="translate: none; rotate: none; scale: none; bottom: -19.9992%; transform: translate3d(0px, 0px, 0px);"></div>
+</section></div>
+<!-- Revealed Main Canvas -->
+<main class="relative z-30 bg-[#fffcea] text-surface overflow-hidden" id="main-content" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);">
+<!-- About / Intro -->
+<section class="min-h-screen flex flex-col justify-center px-8 md:px-24 py-32 bg-[#fffcea]" id="about">
+<div class="max-w-6xl w-full mx-auto">
+<span class="font-label text-[10px] uppercase tracking-[0.3em] text-primary-container mb-12 block">Philosophy</span>
+<h2 class="font-headline italic text-5xl md:text-8xl text-surface leading-[1.1] mb-16 max-w-4xl">
+                    Technical Aesthete &amp; <br> AI/ML Developer
+                </h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-24 items-end">
+<p class="font-body text-xl md:text-2xl text-surface/80 leading-relaxed max-w-xl">
+                        A researcher and engineer crafting precision-led digital experiences. Currently pushing the boundaries of Computer Vision and Generative AI at <span class="text-primary-container font-medium underline underline-offset-8 decoration-1">KIIT University</span> (Class of 2027).
+                    </p>
+<div class="flex flex-col gap-4">
+<div class="flex justify-between items-baseline border-b border-surface/10 pb-4">
+<span class="font-label text-[10px] uppercase tracking-widest text-surface/40">Academic Merit</span>
+<span class="font-headline italic text-3xl">CGPA 9.01</span>
+</div>
+<div class="flex justify-between items-baseline border-b border-surface/10 pb-4">
+<span class="font-label text-[10px] uppercase tracking-widest text-surface/40">Specialization</span>
+<span class="font-headline italic text-2xl">Neural Architectures</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Projects - Transitions back to Dark -->
+<section class="bg-surface text-on-surface py-32 md:py-64 px-8 md:px-24" id="work">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-32 gap-8">
+<h3 class="font-headline italic text-6xl md:text-9xl tracking-tighter">Selected <br> Works</h3>
+<div class="max-w-sm">
+<p class="font-label text-xs uppercase tracking-[0.2em] text-on-surface-variant leading-loose">
+                            Explorations in Microservices, Distributed Systems, and Edge Computing.
+                        </p>
+</div>
+</div>
+<div class="grid grid-cols-1 gap-40">
+<!-- Project 01 -->
+<div class="group relative flex flex-col md:flex-row gap-12 md:gap-24">
+<div class="w-full md:w-2/3 aspect-[16/10] overflow-hidden bg-surface-container-low relative">
+<img alt="Civic Sathi Interface" class="w-full h-full object-cover hover:grayscale-0 transition-all duration-700 scale-105 group-hover:scale-100" data-alt="Abstract server architecture with glowing blue lights" src="./Screenshot 2026-03-23 012613.png" style="translate: none; rotate: none; scale: none; transform: scale(1.05, 1.05);">
+<div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+</div>
+<div class="w-full md:w-1/3 flex flex-col justify-center">
+<span class="font-label text-[10px] text-primary tracking-[0.3em] mb-4">01 / NODE · FLASK · FIREBASE</span>
+<h4 class="font-headline text-4xl italic mb-6">Civic Sathi</h4>
+<p class="text-on-surface-variant leading-relaxed mb-8">
+                                A high-performance civic engagement platform processing 11K+ edge requests via hybrid Node/Flask architecture. Built for scale and rapid response.
+                            </p>
+<div class="flex gap-6">
+<a class="font-label text-[10px] uppercase tracking-widest border-b border-primary text-primary pb-1 hover:tracking-[0.2em] transition-all" href="https://civic-sathi-delta.vercel.app/">Live App</a>
+<a class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant pb-1 hover:text-on-surface transition-all" href="https://civic-sathi.vercel.app/issue/ZIXWZGfOCkGc0KJxd1pF">Dashboard</a>
+</div>
+</div>
+</div>
+<!-- Project 02 -->
+<!-- <div class="group relative flex flex-col md:flex-row-reverse gap-12 md:gap-24">
+<div class="w-full md:w-2/3 aspect-[16/10] overflow-hidden bg-surface-container-low relative">
+<img alt="H2-Smart Control Dashboard" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 scale-105 group-hover:scale-100" data-alt="Microchip circuit board pattern close up" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYksmv-7SCjqhnooWQb5M6WKPKywrOra81xxMyO5IvRD0PM-ev7GtZBwq425cksRLk5dMkZVhuh65v-oNL_s4EmHYcCUaykTCjavQ8NPV4tMTepJKOMYCPuEQzjswVlmDlzJSdcJFE6oyQ6n0Ft8nM-v0rsf8xNIHbQn5t-qfXA3hIQBzUh1g4446k0zzzlNFfCF_AzXkzc6CEZbPGJL5GVoJ-_O_cAD-M3AABgXm0B8hg-rDXqOIw7jmDqURpcmB6wvhcT81SvEw" style="translate: none; rotate: none; scale: none; transform: scale(1.05, 1.05);">
+<div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+</div>
+<div class="w-full md:w-1/3 flex flex-col justify-center">
+<span class="font-label text-[10px] text-primary tracking-[0.3em] mb-4">02 / MICROSERVICES</span>
+<h4 class="font-headline text-4xl italic mb-6">H2-Smart-Control</h4>
+<p class="text-on-surface-variant leading-relaxed mb-8">
+                                Distributed microservices system engineered for Smart India Hackathon (SIH) 2025 National Stage. Real-time control and monitoring ecosystem.
+                            </p>
+<a class="font-label text-[10px] uppercase tracking-widest border-b border-primary text-primary pb-1 self-start hover:tracking-[0.2em] transition-all" href="https://github.com/READSAM/H2-Smart-Control/tree/main/src">Source Code</a>
+</div>
+</div> -->
+<!-- Project 03 -->
+<div class="group relative flex flex-col md:flex-row gap-12 md:gap-24">
+<div class="w-full md:w-2/3 aspect-[16/10] overflow-hidden bg-surface-container-low relative">
+<!-- <img alt="SunFlux AI Visuals" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 scale-105 group-hover:scale-100" data-alt="Neural network visualization with golden nodes" src="./Screenshot 2026-03-17 015813.png" style="translate: none; rotate: none; scale: none; transform: scale(1.05, 1.05);"> -->
+<img alt="SunFlux AI Visuals" class="w-full h-full object-cover hover:grayscale-0 transition-all duration-700 scale-90 group-hover:scale-90" data-alt="Neural network visualization with golden nodes" src="./Screenshot 2026-03-17 015813.png" style="transform: scale(0.9);">
+<div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+</div>
+<div class="w-full md:w-1/3 flex flex-col justify-center">
+<span class="font-label text-[10px] text-primary tracking-[0.3em] mb-4">02 / PYTORCH · OPENCV · AWS</span>
+<h4 class="font-headline text-4xl italic mb-6">SunFlux AI</h4>
+<p class="text-on-surface-variant leading-relaxed mb-8">
+                                CNN-based computer vision model achieving 99% accuracy. Leverages AWS Nova &amp; Groq for ultra-low latency inference in energy optimization.
+                            </p>
+<a class="font-label text-[10px] uppercase tracking-widest border-b border-primary text-primary pb-1 self-start hover:tracking-[0.2em] transition-all" href="https://github.com/Siddhi272004-bit/SunFlux-AI/tree/main?tab=readme-ov-file#sunflux-ai-%EF%B8%8F">Research Repo</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Tech Stack -->
+<section class="bg-surface-container-low py-32 px-8 md:px-24" id="tech">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-16">
+<div class="md:col-span-1">
+<h3 class="font-headline italic text-4xl">Technical <br> Arsenal</h3>
+</div>
+<div class="md:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-y-16 gap-x-12">
+<div>
+<h5 class="font-label text-[10px] uppercase tracking-[0.2em] text-primary mb-6">Intelligence</h5>
+<ul class="font-body text-sm space-y-3 text-on-surface-variant">
+<li>PyTorch / TensorFlow</li>
+<li>OpenCV / Scikit-Learn</li>
+<li>Hugging Face / LLMs</li>
+<li>CNN / RNN Architectures</li>
+</ul>
+</div>
+<div>
+<h5 class="font-label text-[10px] uppercase tracking-[0.2em] text-primary mb-6">Cloud &amp; Edge</h5>
+<ul class="font-body text-sm space-y-3 text-on-surface-variant">
+<li>AWS (SageMaker, Rekognition, Nova)</li>
+<li>GCP Vertex AI</li>
+<li>Firebase / Supabase</li>
+<li>Vercel / AWS Lambda</li>
+</ul>
+</div>
+<div>
+<h5 class="font-label text-[10px] uppercase tracking-[0.2em] text-primary mb-6">Full Stack</h5>
+<ul class="font-body text-sm space-y-3 text-on-surface-variant">
+<li>Node.js / Express</li>
+<li>React / Next.js</li>
+<li>PostgreSQL / MongoDB</li>
+<li>Redis / RabbitMQ</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- Experience & Achievements -->
+<section class="bg-surface py-32 md:py-64 px-8 md:px-24 relative overflow-hidden">
+<!-- Decorative Text Background -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[20vw] font-headline italic opacity-[0.02] whitespace-nowrap pointer-events-none">EXPERIENCE</div>
+<div class="max-w-7xl mx-auto relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-24">
+<!-- Experience -->
+<div>
+<h4 class="font-label text-[10px] uppercase tracking-[0.5em] text-on-surface-variant mb-16">Internships</h4>
+<div class="space-y-20">
+<div class="group">
+<span class="font-label text-[10px] text-primary uppercase">2025 · APR — JUN</span>
+<h5 class="font-headline italic text-3xl mt-4 mb-2 group-hover:text-primary transition-colors">Google Cloud GenAI Intern</h5>
+<p class="text-on-surface-variant text-sm font-light">Specializing in Large Language Model optimization and deployment via Vertex AI pipelines.</p>
+</div>
+<div class="group">
+<span class="font-label text-[10px] text-primary uppercase">2025 · JAN — MAR</span>
+<h5 class="font-headline italic text-3xl mt-4 mb-2 group-hover:text-primary transition-colors">AWS AI/ML Intern</h5>
+<p class="text-on-surface-variant text-sm font-light">Developed scalable serverless machine learning solutions utilizing Rekognition and SageMaker.</p>
+</div>
+</div>
+</div>
+<!-- Achievements -->
+<div>
+<h4 class="font-label text-[10px] uppercase tracking-[0.5em] text-on-surface-variant mb-16">Distinctions</h4>
+<div class="space-y-12">
+<div class="flex items-start gap-6 border-b border-outline-variant/30 pb-8">
+<span class="font-headline text-3xl italic text-primary">01</span>
+<div>
+<h6 class="font-body font-bold text-sm">SIH 2025 National Stage</h6>
+<p class="text-xs text-on-surface-variant mt-1">Finalist at Smart India Hackathon - India's largest innovation challenge.</p>
+</div>
+</div>
+<div class="flex items-start gap-6 border-b border-outline-variant/30 pb-8">
+<span class="font-headline text-3xl italic text-primary">02</span>
+<div>
+<h6 class="font-body font-bold text-sm">ICDCIT 2026 Finalist</h6>
+<p class="text-xs text-on-surface-variant mt-1">Recognized for excellence in Distributed Computing and Intelligent Technology.</p>
+</div>
+</div>
+<div class="flex items-start gap-6 border-b border-outline-variant/30 pb-8">
+<span class="font-headline text-3xl italic text-primary">03</span>
+<div>
+<h6 class="font-body font-bold text-sm">LeetCode &amp; Graph Camp</h6>
+<p class="text-xs text-on-surface-variant mt-1">170+ Problems solved. Codeforces Graph Camp Hall of Fame recipient.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="bg-surface-container-lowest py-48 px-8 md:px-24" id="contact">
+<div class="max-w-7xl mx-auto text-center">
+<h2 class="font-headline italic text-5xl md:text-8xl tracking-tighter mb-12">Let's build <br> the future.</h2>
+<a class="font-body text-xl md:text-3xl text-primary underline underline-offset-8 decoration-1 hover:text-on-surface transition-colors" href="mailto:s51741248@gmail.com">s51741248@gmail.com</a>
+<div class="flex justify-center gap-12 mt-24">
+<a class="group flex flex-col items-center gap-2" href="#">
+<span class="material-symbols-outlined text-4xl group-hover:text-primary transition-colors">terminal</span>
+<span class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">GitHub</span>
+</a>
+<a class="group flex flex-col items-center gap-2" href="#">
+<span class="material-symbols-outlined text-4xl group-hover:text-primary transition-colors">account_circle</span>
+<span class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">LinkedIn</span>
+</a>
+</div>
+<div class="mt-32 pt-16 border-t border-outline-variant/10 text-on-surface-variant max-w-lg mx-auto">
+<p class="font-label text-[10px] leading-loose uppercase tracking-[0.2em]">
+                        Currently open to internships &amp; collaborations · Expected graduation 2027.
+                    </p>
+</div>
+</div>
+</section>
+<!-- Footer Shell -->
+<footer class="w-full flex flex-col md:flex-row justify-between items-center gap-8 px-24 py-20 bg-[#0e0e0d] border-t border-[#4d4637]/10">
+<div class="text-lg font-headline text-[#e6c364] italic">SIDDHI</div>
+<div class="font-label text-[10px] uppercase tracking-[0.2em] text-white/40">
+                © 2024 SIDDHI — ENGINEERED WITH PRECISION
+            </div>
+<div class="flex gap-8">
+<a class="font-label text-[10px] uppercase tracking-[0.2em] text-white/40 hover:text-[#e6c364] hover:tracking-[0.3em] transition-all duration-700" href="#">GitHub</a>
+<a class="font-label text-[10px] uppercase tracking-[0.2em] text-white/40 hover:text-[#e6c364] hover:tracking-[0.3em] transition-all duration-700" href="#">LinkedIn</a>
+<a class="font-label text-[10px] uppercase tracking-[0.2em] text-white/40 hover:text-[#e6c364] hover:tracking-[0.3em] transition-all duration-700" href="#">Source</a>
+</div>
+</footer>
+</main>
+<!-- ScrollTrigger Implementation -->
+<script>
+        // gsap.registerPlugin(ScrollTrigger);
+
+        // // Hero Moon Transition
+        // const heroTl = gsap.timeline({
+        //     scrollTrigger: {
+        //         trigger: "#hero",
+        //         start: "top top",
+        //         end: "+=150%",
+        //         pin: true,
+        //         scrub: 1,
+        //     }
+        // });
+        // Subtle parallax for project images only
+gsap.utils.toArray('.group img').forEach(img => {
+    gsap.set(img, { transformOrigin: "center center" });
+    gsap.to(img, {
+        yPercent: -10,
+        ease: "none",
+        scrollTrigger: {
+            trigger: img.closest('.group'),
+            scrub: true
+        }
+    });
+});
+
+        // Scale moon and turn it white to fill screen
+        heroTl.to("#moon", {
+            scale: 25,
+            bottom: "50%",
+            duration: 1,
+            ease: "power2.inOut"
+        });
+
+        // Reveal the main content once the moon fills the screen
+        heroTl.to("#main-content", {
+            y: "-100vh",
+            duration: 0.1,
+            ease: "none"
+        }, "<0.8");
+
+        // Subtle parallax for project images
+        gsap.utils.toArray('img').forEach(img => {
+            gsap.to(img, {
+                yPercent: -15,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: img,
+                    scrub: true
+                }
+            });
+        });
+    </script>
+</body></html>
